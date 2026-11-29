@@ -1,15 +1,9 @@
 const Total = ({ partes }) => {
-  const [
-    { ejercicios: ejercicios1 },
-    { ejercicios: ejercicios2 },
-    { ejercicios: ejercicios3 },
-  ] = partes;
-  const total = ejercicios1 + ejercicios2 + ejercicios3;
-  return (
-    <div>
-      <p>Número de ejercicios {total}</p>
-    </div>
+  const total = partes.reduce(
+    (acumulador, { ejercicios }) => acumulador + ejercicios,
+    0,
   );
+  return <p>Número de ejercicios {total}</p>;
 };
 
 export default Total;
