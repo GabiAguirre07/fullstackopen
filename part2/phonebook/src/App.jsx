@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 import FiltroBusqueda from "./componentes/FiltroBusqueda";
 import FormularioPersona from "./componentes/FormularioPersona";
 import Personas from "./componentes/Personas";
@@ -6,17 +7,22 @@ import {
   esNombreValido,
   normalizarNombre,
   normalizarNumero,
-  esNumeroArgentinoValido,
+  esNumeroValido,
+  formatearNumero,
   filtrarPersonas,
 } from "./utilidades/personas";
 
 const App = () => {
-  const [personas, setPersonas] = useState([
-    { nombre: "Arto Hellas", numero: "0343123456" },
-  ]);
+  const [personas, setPersonas] = useState([]);
   const [nuevoNombre, setNuevoNombre] = useState("");
   const [nuevoNumero, setNuevoNumero] = useState("");
   const [filtroNombre, setFiltroNombre] = useState("");
+
+  useEffect(() => {
+    axios
+      .get("http://localhost:3001/personas")
+      .then((response) => setPersonas(response.data));
+  }, []);
 
   const filtroRecortado = filtroNombre.trim();
   const personasFiltradas = filtrarPersonas(personas, filtroRecortado);
@@ -26,7 +32,8 @@ const App = () => {
   const esNombreInvalido = !esNombreValido(nuevoNombreRecortado);
 
   const nuevoNumeroNormalizado = normalizarNumero(nuevoNumero);
-  const esNumeroInvalido = !esNumeroArgentinoValido(nuevoNumeroNormalizado);
+  const nuevoNumeroFormateado = formatearNumero(nuevoNumeroNormalizado);
+  const esNumeroInvalido = !esNumeroValido(nuevoNumeroNormalizado);
 
   const mostrarSinCoincidencias =
     personasFiltradas.length === 0 && filtroRecortado !== "";
@@ -60,7 +67,7 @@ const App = () => {
     }
     if (yaExisteNumero) {
       window.alert(
-        `${nuevoNumero.trim()} ya fue agregado a la agenda telefónica`,
+        `${nuevoNumeroFormateado} ya fue agregado a la agenda telefónica`,
       );
       return;
     }
@@ -68,7 +75,7 @@ const App = () => {
     setPersonas(
       personas.concat({
         nombre: nuevoNombreRecortado,
-        numero: nuevoNumeroNormalizado,
+        numero: nuevoNumeroFormateado,
       }),
     );
     setNuevoNombre("");

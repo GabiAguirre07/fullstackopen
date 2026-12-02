@@ -1,7 +1,7 @@
 const MENSAJE_ERROR_FORMATO_NOMBRE =
   "El nombre debe contener al menos 3 letras, se permiten espacios";
 const MENSAJE_ERROR_FORMATO_NUMERO =
-  "El número debe contener 10 dígitos, código de área sin 0 ni 15";
+  "El número debe tener 13 dígitos con código de país 54, ej.: +54-9-4345-32-3521";
 
 const FormularioPersona = ({
   onAgregarPersona,

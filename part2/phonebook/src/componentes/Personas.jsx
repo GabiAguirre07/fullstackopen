@@ -11,7 +11,7 @@ const Personas = ({ mostrarSinCoincidencias, personas }) => (
     ) : (
       <ul>
         {personas.map((persona) => (
-          <Persona key={persona.nombre} persona={persona} />
+          <Persona key={persona.id} persona={persona} />
         ))}
       </ul>
     )}

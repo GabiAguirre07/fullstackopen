@@ -7,7 +7,10 @@ export const esNombreValido = (nombre) =>
 
 export const normalizarNumero = (numero) => numero.replace(/\D/g, "");
 
-export const esNumeroArgentinoValido = (numero) => /^\d{10}$/.test(numero);
+export const esNumeroValido = (numero) => /^54\d{11}$/.test(numero);
+
+export const formatearNumero = (numero) =>
+  numero.replace(/^(\d{2})(\d)(\d{4})(\d{2})(\d{4})$/, "+$1-$2-$3-$4-$5");
 
 export const filtrarPersonas = (personas, filtro) => {
   const filtroNormalizado = normalizarNombre(filtro);
