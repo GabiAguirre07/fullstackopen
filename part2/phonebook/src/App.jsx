@@ -12,6 +12,15 @@ import {
 } from "./utilidades/personas";
 import personasService from "./services/personas";
 
+const mensajeConfirmarReemplazo = (nombre) =>
+  `${nombre} ya fue agregado a la agenda telefónica, ¿desea reemplazar el número de teléfono antiguo por el nuevo?`;
+
+const mensajeConfirmarEliminacion = (nombre) =>
+  `¿Está seguro que desea eliminar a ${nombre} de la agenda?`;
+
+const mensajeNumeroRepetido = (numero) =>
+  `${numero} ya fue agregado a la agenda telefónica`;
+
 const App = () => {
   const [personas, setPersonas] = useState([]);
   const [nuevoNombre, setNuevoNombre] = useState("");
@@ -43,50 +52,79 @@ const App = () => {
   const mostrarErrorNombre = esNombreInvalido && nuevoNombre !== "";
   const mostrarErrorNumero = esNumeroInvalido && nuevoNumero !== "";
 
+  const personaExistente = personas.find(
+    (persona) => normalizarNombre(persona.nombre) === nuevoNombreNormalizado,
+  );
+
+  const yaExisteNumero = personas.some(
+    ({ numero }) => normalizarNumero(numero) === nuevoNumeroNormalizado,
+  );
+
+  const limpiarCampos = () => {
+    setNuevoNombre("");
+    setNuevoNumero("");
+  };
+
   const handleCambioValor = (setNuevoValor) => (event) =>
     setNuevoValor(event.target.value);
+
+  const agregarNuevaPersona = () => {
+    const nuevaPersona = {
+      nombre: nuevoNombreRecortado,
+      numero: nuevoNumeroFormateado,
+    };
+
+    return personasService
+      .crearPersona(nuevaPersona)
+      .then((persona) =>
+        setPersonas((personasPrevias) => personasPrevias.concat(persona)),
+      );
+  };
+
+  const actualizarNumeroPersonaExistente = () => {
+    const personaModificada = {
+      ...personaExistente,
+      numero: nuevoNumeroFormateado,
+    };
+
+    return personasService
+      .actualizarPersona(personaExistente.id, personaModificada)
+      .then((personaActualizada) => {
+        setPersonas((personasPrevias) =>
+          personasPrevias.map((persona) =>
+            persona.id === personaActualizada.id ? personaActualizada : persona,
+          ),
+        );
+      });
+  };
 
   const handleAgregarPersona = (event) => {
     event.preventDefault();
 
     if (formularioInvalido) return;
 
-    const yaExisteNombre = personas.some(
-      ({ nombre }) => normalizarNombre(nombre) === nuevoNombreNormalizado,
-    );
-
-    const yaExisteNumero = personas.some(
-      ({ numero }) => normalizarNumero(numero) === nuevoNumeroNormalizado,
-    );
-
-    if (yaExisteNombre) {
-      window.alert(
-        `${nuevoNombreRecortado} ya fue agregado a la agenda telefónica`,
-      );
-      return;
-    }
     if (yaExisteNumero) {
-      window.alert(
-        `${nuevoNumeroFormateado} ya fue agregado a la agenda telefónica`,
-      );
+      window.alert(mensajeNumeroRepetido(nuevoNumeroFormateado));
       return;
     }
 
-    const nuevaPersona = {
-      nombre: nuevoNombreRecortado,
-      numero: nuevoNumeroFormateado,
-    };
+    if (personaExistente) {
+      const confirmado = window.confirm(
+        mensajeConfirmarReemplazo(nuevoNombreRecortado),
+      );
 
-    personasService.crearPersona(nuevaPersona).then((persona) => {
-      setPersonas((personasPrevias) => personasPrevias.concat(persona));
-      setNuevoNombre("");
-      setNuevoNumero("");
-    });
+      if (!confirmado) return;
+
+      actualizarNumeroPersonaExistente().then(limpiarCampos);
+      return;
+    }
+
+    agregarNuevaPersona().then(limpiarCampos);
   };
 
   const handleEliminarPersona = (persona) => {
     const confirmado = window.confirm(
-      `¿Está seguro que desea eliminar a ${persona.nombre} de la agenda?`,
+      mensajeConfirmarEliminacion(persona.nombre),
     );
 
     if (!confirmado) return;
