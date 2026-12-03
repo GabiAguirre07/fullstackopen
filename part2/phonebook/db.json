@@ -3,22 +3,23 @@
     {
       "nombre": "Arto Hellas",
       "numero": "+54-8-1251-84-4327",
-      "id": 1
+      "id": "1"
     },
     {
       "nombre": "Ada Lovelace",
       "numero": "+54-9-4345-32-3521",
-      "id": 2
+      "id": "2"
     },
     {
       "nombre": "Dan Abramov",
       "numero": "+54-2-4321-34-3427",
-      "id": 3
+      "id": "3"
     },
     {
       "nombre": "Mary Poppendieck",
       "numero": "+54-7-2841-93-2477",
-      "id": 4
+      "id": "4"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

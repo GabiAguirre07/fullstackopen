@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import FiltroBusqueda from "./componentes/FiltroBusqueda";
 import FormularioPersona from "./componentes/FormularioPersona";
 import Personas from "./componentes/Personas";
@@ -11,6 +10,7 @@ import {
   formatearNumero,
   filtrarPersonas,
 } from "./utilidades/personas";
+import personasService from "./services/personas";
 
 const App = () => {
   const [personas, setPersonas] = useState([]);
@@ -19,9 +19,9 @@ const App = () => {
   const [filtroNombre, setFiltroNombre] = useState("");
 
   useEffect(() => {
-    axios
-      .get("http://localhost:3001/personas")
-      .then((response) => setPersonas(response.data));
+    personasService
+      .obtenerPersonas()
+      .then((personasIniciales) => setPersonas(personasIniciales));
   }, []);
 
   const filtroRecortado = filtroNombre.trim();
@@ -72,14 +72,32 @@ const App = () => {
       return;
     }
 
-    setPersonas(
-      personas.concat({
-        nombre: nuevoNombreRecortado,
-        numero: nuevoNumeroFormateado,
-      }),
+    const nuevaPersona = {
+      nombre: nuevoNombreRecortado,
+      numero: nuevoNumeroFormateado,
+    };
+
+    personasService.crearPersona(nuevaPersona).then((persona) => {
+      setPersonas((personasPrevias) => personasPrevias.concat(persona));
+      setNuevoNombre("");
+      setNuevoNumero("");
+    });
+  };
+
+  const handleEliminarPersona = (persona) => {
+    const confirmado = window.confirm(
+      `¿Está seguro que desea eliminar a ${persona.nombre} de la agenda?`,
     );
-    setNuevoNombre("");
-    setNuevoNumero("");
+
+    if (!confirmado) return;
+
+    personasService
+      .eliminarPersona(persona.id)
+      .then(() =>
+        setPersonas((personasPrevias) =>
+          personasPrevias.filter((p) => p.id !== persona.id),
+        ),
+      );
   };
 
   return (
@@ -105,6 +123,7 @@ const App = () => {
       <Personas
         mostrarSinCoincidencias={mostrarSinCoincidencias}
         personas={personasFiltradas}
+        onEliminarPersona={handleEliminarPersona}
       />
     </div>
   );
