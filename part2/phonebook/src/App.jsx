@@ -28,9 +28,7 @@ const App = () => {
   const [filtroNombre, setFiltroNombre] = useState("");
 
   useEffect(() => {
-    personasService
-      .obtenerPersonas()
-      .then((personasIniciales) => setPersonas(personasIniciales));
+    personasService.obtenerPersonas().then(setPersonas);
   }, []);
 
   const filtroRecortado = filtroNombre.trim();
@@ -53,7 +51,7 @@ const App = () => {
   const mostrarErrorNumero = esNumeroInvalido && nuevoNumero !== "";
 
   const personaExistente = personas.find(
-    (persona) => normalizarNombre(persona.nombre) === nuevoNombreNormalizado,
+    ({ nombre }) => normalizarNombre(nombre) === nuevoNombreNormalizado,
   );
 
   const yaExisteNumero = personas.some(
@@ -89,14 +87,23 @@ const App = () => {
 
     return personasService
       .actualizarPersona(personaExistente.id, personaModificada)
-      .then((personaActualizada) => {
+      .then((personaActualizada) =>
         setPersonas((personasPrevias) =>
           personasPrevias.map((persona) =>
             persona.id === personaActualizada.id ? personaActualizada : persona,
           ),
-        );
-      });
+        ),
+      );
   };
+
+  const eliminarPersona = (persona) =>
+    personasService
+      .eliminarPersona(persona.id)
+      .then(() =>
+        setPersonas((personasPrevias) =>
+          personasPrevias.filter(({ id }) => id !== persona.id),
+        ),
+      );
 
   const handleAgregarPersona = (event) => {
     event.preventDefault();
@@ -129,13 +136,7 @@ const App = () => {
 
     if (!confirmado) return;
 
-    personasService
-      .eliminarPersona(persona.id)
-      .then(() =>
-        setPersonas((personasPrevias) =>
-          personasPrevias.filter((p) => p.id !== persona.id),
-        ),
-      );
+    eliminarPersona(persona);
   };
 
   return (
