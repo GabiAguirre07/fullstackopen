@@ -2,7 +2,7 @@
   "personas": [
     {
       "nombre": "Arto Hellas",
-      "numero": "+54-8-1251-84-4327",
+      "numero": "+54-4-5436-43-6123",
       "id": "1"
     },
     {
@@ -19,6 +19,11 @@
       "nombre": "Mary Poppendieck",
       "numero": "+54-7-2841-93-2477",
       "id": "4"
+    },
+    {
+      "nombre": "Roberto Gomez",
+      "numero": "+54-1-2412-41-2412",
+      "id": "EYf_UMibYpE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

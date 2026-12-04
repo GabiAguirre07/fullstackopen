@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import FiltroBusqueda from "./componentes/FiltroBusqueda";
 import FormularioPersona from "./componentes/FormularioPersona";
 import Personas from "./componentes/Personas";
+import Notificacion from "./componentes/Notificacion";
 import {
   esNombreValido,
   normalizarNombre,
@@ -21,11 +22,17 @@ const mensajeConfirmarEliminacion = (nombre) =>
 const mensajeNumeroRepetido = (numero) =>
   `${numero} ya fue agregado a la agenda telefónica`;
 
+const mensajeExitoAlta = (nombre) => `${nombre} ha sido agregado con éxito!`;
+
+const mensajeExitoActualizacion = (numero) =>
+  `El número ${numero} ha sido actualizado con éxito!`;
+
 const App = () => {
   const [personas, setPersonas] = useState([]);
   const [nuevoNombre, setNuevoNombre] = useState("");
   const [nuevoNumero, setNuevoNumero] = useState("");
   const [filtroNombre, setFiltroNombre] = useState("");
+  const [notificacion, setNotificacion] = useState(null);
 
   useEffect(() => {
     personasService.obtenerPersonas().then(setPersonas);
@@ -61,6 +68,14 @@ const App = () => {
   const limpiarCampos = () => {
     setNuevoNombre("");
     setNuevoNumero("");
+  };
+
+  const mostrarNotificacion = (notificacion) => {
+    setNotificacion(notificacion);
+
+    setTimeout(() => {
+      setNotificacion(null);
+    }, 5000);
   };
 
   const handleCambioValor = (setNuevoValor) => (event) =>
@@ -122,11 +137,23 @@ const App = () => {
 
       if (!confirmado) return;
 
-      actualizarNumeroPersonaExistente().then(limpiarCampos);
+      actualizarNumeroPersonaExistente().then(() => {
+        limpiarCampos();
+        mostrarNotificacion({
+          tipo: "exito",
+          mensaje: mensajeExitoActualizacion(nuevoNumeroFormateado),
+        });
+      });
       return;
     }
 
-    agregarNuevaPersona().then(limpiarCampos);
+    agregarNuevaPersona().then(() => {
+      limpiarCampos();
+      mostrarNotificacion({
+        tipo: "exito",
+        mensaje: mensajeExitoAlta(nuevoNombreRecortado),
+      });
+    });
   };
 
   const handleEliminarPersona = (persona) => {
@@ -142,6 +169,8 @@ const App = () => {
   return (
     <div>
       <h1>Agenda Telefónica</h1>
+
+      <Notificacion notificacion={notificacion} />
 
       <FiltroBusqueda
         filtro={filtroNombre}

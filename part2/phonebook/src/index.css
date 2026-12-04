@@ -1,0 +1,16 @@
+.notificacion {
+  background: rgb(204, 198, 198);
+  font-size: 17px;
+  border-style: solid;
+  border-radius: 5px;
+  padding: 5px;
+  margin-bottom: 5px;
+}
+
+.exito {
+  color: rgb(33, 167, 33);
+}
+
+.error {
+  color: red;
+}
