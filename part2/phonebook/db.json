@@ -14,16 +14,6 @@
       "nombre": "Dan Abramov",
       "numero": "+54-2-4321-34-3427",
       "id": "3"
-    },
-    {
-      "nombre": "Mary Poppendieck",
-      "numero": "+54-7-2841-93-2477",
-      "id": "4"
-    },
-    {
-      "nombre": "Roberto Gomez",
-      "numero": "+54-1-2412-41-2412",
-      "id": "EYf_UMibYpE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

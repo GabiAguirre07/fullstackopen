@@ -11,21 +11,20 @@ import {
   formatearNumero,
   filtrarPersonas,
 } from "./utilidades/personas";
+import {
+  mensajeConfirmarEliminacion,
+  mensajeConfirmarReemplazo,
+  mensajeErrorActualizacion,
+  mensajeErrorAlta,
+  mensajeErrorEliminacion,
+  mensajeExitoActualizacion,
+  mensajeExitoAlta,
+  mensajeExitoEliminacion,
+  mensajeNumeroRepetido,
+  mensajeErrorCompleto,
+} from "./utilidades/mensajes";
 import personasService from "./services/personas";
-
-const mensajeConfirmarReemplazo = (nombre) =>
-  `${nombre} ya fue agregado a la agenda telefónica, ¿desea reemplazar el número de teléfono antiguo por el nuevo?`;
-
-const mensajeConfirmarEliminacion = (nombre) =>
-  `¿Está seguro que desea eliminar a ${nombre} de la agenda?`;
-
-const mensajeNumeroRepetido = (numero) =>
-  `${numero} ya fue agregado a la agenda telefónica`;
-
-const mensajeExitoAlta = (nombre) => `${nombre} ha sido agregado con éxito!`;
-
-const mensajeExitoActualizacion = (numero) =>
-  `El número ${numero} ha sido actualizado con éxito!`;
+import { causaError, es404 } from "./services/errores";
 
 const App = () => {
   const [personas, setPersonas] = useState([]);
@@ -78,6 +77,12 @@ const App = () => {
     }, 5000);
   };
 
+  const mostrarNotificacionExito = (mensaje) =>
+    mostrarNotificacion({ tipo: "exito", mensaje });
+
+  const mostrarNotificacionError = (mensaje) =>
+    mostrarNotificacion({ tipo: "error", mensaje });
+
   const handleCambioValor = (setNuevoValor) => (event) =>
     setNuevoValor(event.target.value);
 
@@ -111,14 +116,15 @@ const App = () => {
       );
   };
 
+  const quitarPersonaEstado = (idEliminar) =>
+    setPersonas((personasPrevias) =>
+      personasPrevias.filter(({ id }) => id !== idEliminar),
+    );
+
   const eliminarPersona = (persona) =>
     personasService
       .eliminarPersona(persona.id)
-      .then(() =>
-        setPersonas((personasPrevias) =>
-          personasPrevias.filter(({ id }) => id !== persona.id),
-        ),
-      );
+      .then(() => quitarPersonaEstado(persona.id));
 
   const handleAgregarPersona = (event) => {
     event.preventDefault();
@@ -137,23 +143,38 @@ const App = () => {
 
       if (!confirmado) return;
 
-      actualizarNumeroPersonaExistente().then(() => {
-        limpiarCampos();
-        mostrarNotificacion({
-          tipo: "exito",
-          mensaje: mensajeExitoActualizacion(nuevoNumeroFormateado),
+      actualizarNumeroPersonaExistente()
+        .then(() => {
+          limpiarCampos();
+          mostrarNotificacionExito(
+            mensajeExitoActualizacion(nuevoNumeroFormateado),
+          );
+        })
+        .catch((error) => {
+          if (es404(error)) quitarPersonaEstado(personaExistente.id);
+          mostrarNotificacionError(
+            mensajeErrorCompleto(
+              mensajeErrorActualizacion(nuevoNombreRecortado),
+              causaError(error),
+            ),
+          );
         });
-      });
       return;
     }
 
-    agregarNuevaPersona().then(() => {
-      limpiarCampos();
-      mostrarNotificacion({
-        tipo: "exito",
-        mensaje: mensajeExitoAlta(nuevoNombreRecortado),
-      });
-    });
+    agregarNuevaPersona()
+      .then(() => {
+        limpiarCampos();
+        mostrarNotificacionExito(mensajeExitoAlta(nuevoNombreRecortado));
+      })
+      .catch((error) =>
+        mostrarNotificacionError(
+          mensajeErrorCompleto(
+            mensajeErrorAlta(nuevoNombreRecortado),
+            causaError(error),
+          ),
+        ),
+      );
   };
 
   const handleEliminarPersona = (persona) => {
@@ -163,7 +184,19 @@ const App = () => {
 
     if (!confirmado) return;
 
-    eliminarPersona(persona);
+    eliminarPersona(persona)
+      .then(() =>
+        mostrarNotificacionExito(mensajeExitoEliminacion(persona.nombre)),
+      )
+      .catch((error) => {
+        if (es404(error)) quitarPersonaEstado(persona.id);
+        mostrarNotificacionError(
+          mensajeErrorCompleto(
+            mensajeErrorEliminacion(persona.nombre),
+            causaError(error),
+          ),
+        );
+      });
   };
 
   return (
