@@ -1,5 +1,9 @@
 import { useState } from "react";
 
+/**
+ * Muestra una anécdota y su cantidad de votos (singular o plural).
+ * @param {{ content: string, votes: number }} props
+ */
 const Anecdote = ({ content, votes }) => {
   return (
     <>
@@ -11,6 +15,7 @@ const Anecdote = ({ content, votes }) => {
   );
 };
 
+/** Datos fijos: viven fuera del componente porque no cambian entre renders. */
 const anecdotes = [
   "If it hurts, do it more often.",
   "Adding manpower to a late software project makes it later!",
@@ -21,8 +26,13 @@ const anecdotes = [
   "Programming without an extremely heavy use of console.log is same as if a doctor would refuse to use x-rays or blood tests when diagnosing patients.",
   "The only way to go fast, is to go well.",
 ];
+/** Votos iniciales: un 0 por anécdota, en el mismo índice que `anecdotes`. */
 const initialVotes = Array(anecdotes.length).fill(0);
 
+/**
+ * Componente raíz. Estado: índice de la anécdota seleccionada y array de
+ * votos. La anécdota más votada se deriva de los votos en cada render.
+ */
 const App = () => {
   const [selected, setSelected] = useState(0);
   const [votes, setVotes] = useState(initialVotes);
@@ -31,11 +41,16 @@ const App = () => {
   const mostVotedIndex = votes.indexOf(maxVotes);
   const mostVotedAnecdote = anecdotes[mostVotedIndex];
 
+  /** Devuelve un índice aleatorio entre 0 y anecdotes.length - 1. */
   const getRandomAnecdoteIndex = () =>
     Math.floor(Math.random() * anecdotes.length);
 
   const handleNextAnecdote = () => setSelected(getRandomAnecdoteIndex());
 
+  /**
+   * Suma un voto a la anécdota seleccionada respetando la inmutabilidad:
+   * copia el array con spread, modifica la copia y la pasa al setter.
+   */
   const handleVote = () => {
     const updatedVotes = [...votes];
     updatedVotes[selected] += 1;

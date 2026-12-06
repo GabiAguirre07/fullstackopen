@@ -1,5 +1,9 @@
 import Curso from "./componentes/Curso";
 
+/**
+ * Datos de ejemplo. Cada curso y cada parte tienen un id estable que se
+ * usa como key al renderizar listas.
+ */
 const cursos = [
   {
     nombre: "Half Stack application development",
@@ -45,6 +49,10 @@ const cursos = [
   },
 ];
 
+/**
+ * Componente raíz: renderiza un <Curso /> por cada curso. La key va en el
+ * elemento que devuelve el map, no dentro del componente hijo.
+ */
 const App = () => {
   return (
     <div>

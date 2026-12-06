@@ -1,3 +1,7 @@
+/**
+ * Encabezado con el nombre del curso.
+ * @param {{ nombre: string }} props
+ */
 const Header = ({ nombre }) => {
   return (
     <div>
@@ -6,6 +10,10 @@ const Header = ({ nombre }) => {
   );
 };
 
+/**
+ * Una parte del curso con su cantidad de ejercicios.
+ * @param {{ parte: string, ejercicios: number }} props
+ */
 const Part = ({ parte, ejercicios }) => {
   return (
     <div>
@@ -16,6 +24,12 @@ const Part = ({ parte, ejercicios }) => {
   );
 };
 
+/**
+ * Lista las tres partes del curso.
+ * Desestructura el array por posición porque en este ejercicio (1.x)
+ * todavía no se usa map; en part2/courseinfo se generaliza.
+ * @param {{ partes: Array<{ nombre: string, ejercicios: number }> }} props
+ */
 const Content = ({ partes }) => {
   const [primera, segunda, tercera] = partes;
   return (
@@ -27,6 +41,11 @@ const Content = ({ partes }) => {
   );
 };
 
+/**
+ * Suma los ejercicios de las tres partes.
+ * Desestructura cada objeto renombrando la propiedad (ejercicios: ejercicios1).
+ * @param {{ partes: Array<{ ejercicios: number }> }} props
+ */
 const Total = ({ partes }) => {
   const [
     { ejercicios: ejercicios1 },
@@ -41,6 +60,10 @@ const Total = ({ partes }) => {
   );
 };
 
+/**
+ * Componente raíz: define los datos del curso y los reparte a los
+ * componentes hijos por props.
+ */
 const App = () => {
   const curso = {
     nombre: "Half Stack application development",

@@ -1,16 +1,40 @@
-# React + Vite
+# courseinfo (parte 1)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ejercicios **1.1–1.5**. Muestra el nombre de un curso, sus tres partes con la cantidad de ejercicios de cada una y el total.
 
-Currently, two official plugins are available:
+## Ejecutar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Estructura
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Todo está en `src/App.jsx` (la separación en archivos llega en la parte 2):
 
-## Expanding the ESLint configuration
+```
+App          → define el objeto `curso` y lo reparte por props
+├── Header   → nombre del curso (<h1>)
+├── Content  → las tres partes
+│   └── Part → una parte y sus ejercicios
+└── Total    → suma de ejercicios
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Flujo de datos
+
+`App` es el dueño de los datos (`curso = { nombre, partes: [...] }`). Cada hijo recibe solo lo que necesita:
+
+- `Header` recibe `curso.nombre`.
+- `Content` y `Total` reciben `curso.partes`.
+
+## Conceptos aplicados
+
+- **Props y desestructuración en el parámetro:** `({ nombre }) => ...`.
+- **Desestructuración de arrays por posición:** `const [primera, segunda, tercera] = partes` en `Content`.
+- **Desestructuración con renombre:** `{ ejercicios: ejercicios1 }` en `Total`.
+- **Evolución del ejercicio:** los datos pasaron de variables sueltas (1.1) a un objeto con un array de partes (1.5).
+
+## Limitaciones (a propósito para esta etapa)
+
+`Content` y `Total` asumen exactamente tres partes. En **part2/courseinfo** se generaliza con `map` y `reduce` para cualquier cantidad de partes y cursos.
