@@ -23,8 +23,8 @@ import {
   mensajeNumeroRepetido,
   mensajeErrorCompleto,
 } from "./utilidades/mensajes";
-import personasService from "./services/personas";
-import { causaError, es404 } from "./services/errores";
+import personasService from "./servicios/personas";
+import { causaError, es404 } from "./servicios/errores";
 
 /**
  * Componente raíz de la agenda. Organización:
