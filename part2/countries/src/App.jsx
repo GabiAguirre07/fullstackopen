@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { obtenerPaises } from "./servicios/paises";
 import Resultados from "./componentes/Resultados";
 import { filtrarPaises } from "./utilidades/paises";
+
 const App = () => {
   const [paises, setPaises] = useState(null);
   const [busqueda, setBusqueda] = useState("");
+  const [paisElegido, setPaisElegido] = useState(null);
 
   useEffect(() => {
     obtenerPaises().then(setPaises);
@@ -16,9 +18,14 @@ const App = () => {
     ? []
     : filtrarPaises(paises, busquedaRecortada);
 
+  const limpiarPais = () => setPaisElegido(null);
+
   const handleCambioBusqueda = (event) => {
+    limpiarPais();
     setBusqueda(event.target.value);
   };
+
+  const handleMostrarPais = (pais) => setPaisElegido(pais);
 
   return (
     <div>
@@ -30,6 +37,9 @@ const App = () => {
         busqueda={busquedaRecortada}
         paises={paisesFiltrados}
         estaCargando={estaCargando}
+        paisElegido={paisElegido}
+        onMostrarPais={handleMostrarPais}
+        onVolverPaises={limpiarPais}
       />
     </div>
   );

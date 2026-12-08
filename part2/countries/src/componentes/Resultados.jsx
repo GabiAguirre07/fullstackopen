@@ -1,7 +1,14 @@
 import Paises from "./Paises";
 import Pais from "./Pais";
 
-const Resultados = ({ busqueda, paises, estaCargando }) => {
+const Resultados = ({
+  busqueda,
+  paises,
+  estaCargando,
+  paisElegido,
+  onMostrarPais,
+  onVolverPaises,
+}) => {
   if (estaCargando) return <p>Cargando países...</p>;
 
   const cantidad = paises.length;
@@ -15,7 +22,16 @@ const Resultados = ({ busqueda, paises, estaCargando }) => {
   if (cantidad === 0)
     return <p>Ningún país coincide con el filtro de búsqueda</p>;
 
-  if (cantidad > 1) return <Paises paises={paises} />;
+  if (paisElegido)
+    return (
+      <>
+        <Pais pais={paisElegido} />
+        <button onClick={onVolverPaises}>Volver</button>
+      </>
+    );
+
+  if (cantidad > 1)
+    return <Paises paises={paises} onMostrarPais={onMostrarPais} />;
 
   return <Pais pais={paises[0]} />;
 };

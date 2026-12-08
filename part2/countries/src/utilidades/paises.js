@@ -1,4 +1,4 @@
-export const normalizarTexto = (texto) => texto.toLowerCase();
+const normalizarTexto = (texto) => texto.toLowerCase();
 
 export const filtrarPaises = (paises, texto) => {
   const textoNormalizado = normalizarTexto(texto);
