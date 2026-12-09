@@ -4,7 +4,7 @@
  * textos que llevan un dato.
  */
 
-// Causas de error (las elige causaError en services/errores.js)
+// Causas de error (las elige causaError en servicios/errores.js)
 export const MENSAJE_SIN_CONEXION =
   "Sin conexión compruebe el estado del servidor";
 
