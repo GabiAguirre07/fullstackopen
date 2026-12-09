@@ -43,7 +43,7 @@ src/
 │   ├── FormularioPersona.jsx→ formulario de alta/actualización
 │   ├── Personas.jsx         → lista (o aviso "sin coincidencias")
 │   └── Persona.jsx          → un ítem con su botón Eliminar
-├── services/
+├── servicios/
 │   ├── personas.js          → solicitudes HTTP con axios (GET, POST, PUT, DELETE)
 │   └── errores.js           → interpreta los errores de axios
 └── utilidades/
@@ -56,7 +56,7 @@ src/
 | Carpeta | Qué contiene | Regla |
 |---|---|---|
 | `componentes/` | Presentación | Reciben datos y handlers por props; no calculan reglas de negocio |
-| `services/` | Comunicación con el servidor | Lo único que conoce axios, las URLs y la forma de sus errores |
+| `servicios/` | Comunicación con el servidor | Lo único que conoce axios, las URLs y la forma de sus errores |
 | `utilidades/` | Funciones puras | Reciben datos y devuelven un valor; no usan React ni modifican nada |
 | `App.jsx` | Estado y decisiones | Lo que usa estado o setters vive acá |
 
@@ -124,7 +124,7 @@ Cada flujo **devuelve su promesa**, y el handler encadena qué pasa después:
 
 ### Manejo de errores
 
-`services/errores.js` interpreta el error de axios:
+`servicios/errores.js` interpreta el error de axios:
 
 | Situación | `error.response` | Resultado de `causaError` |
 |---|---|---|

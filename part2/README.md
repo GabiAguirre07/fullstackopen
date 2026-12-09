@@ -6,6 +6,7 @@ Ejercicios de la parte 2 del curso [Full Stack Open](https://fullstackopen.com/e
 |---|---|---|
 | [courseinfo](./courseinfo) | 2.1–2.5 | Renderizar colecciones con `map`, `key`, `reduce`, módulos |
 | [phonebook](./phonebook) | 2.6–2.17 | Formularios controlados, filtrado, json-server, axios, `useEffect`, REST, servicios, manejo de errores, estilos |
+| [countries](./countries) | 2.18–2.20 | APIs externas, filtrado local, `useEffect` con dependencias, variables de entorno |
 
 `notes` es el ejemplo del material del curso y no forma parte de los ejercicios entregados.
 
@@ -17,7 +18,7 @@ npm install
 npm run dev
 ```
 
-El phonebook además necesita el servidor de datos en otra terminal: `npm run server` (ver su README).
+El phonebook además necesita el servidor de datos en otra terminal: `npm run server` (ver su README). Countries necesita una clave de OpenWeatherMap en `.env.local` para el clima (ver su README).
 
 ## Conceptos de la parte
 
